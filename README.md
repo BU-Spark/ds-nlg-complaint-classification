@@ -64,8 +64,12 @@ In this section, you should include the project description, either from the cli
 
 Please make sure it reflects what you see on the documents (project description) you recieved.
 
-* Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Donec vel nunc at libero ultrices tincidunt. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Mauris ut ligula nec risus posuere ultricies at et ligula. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.
-* Veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+The National Lawyers Guild Massachusetts Chapter works to change the structure of our political and economic system by uniting the legal community with organizers and activists.
+
+Spark! and the National Lawyers Guild Massachusetts Chapter have worked together on several projects examining Boston Police Department complaint and disciplinary records. Prior teams have cleaned and converted complaint data, explored linguistic patterns, and developed models comparing allegations, findings, and repercussions. The Fall 2026 project will build on that work, with an initial focus on validating the converted complaint data and then conducting a deeper qualitative and quantitative analysis of how misconduct is described in procedural complaint records.
+
+The client is concerned that police violence and other serious conduct may be minimized through repetitive procedural language or broad allegation categories such as 'conduct unbecoming.' Students will examine recurring terms, phrases, and form-like language; compare overbroad categories with complaints explicitly categorized as excessive force or biased policing; and identify information that may be omitted, compressed, or obscured. Because the available data may not preserve the complainant's original wording, the team must carefully document the source and limitations of each field. The goal is to produce a defensible qualitative coding framework, supporting quantitative analysis, and a list of potential misses for further legal or investigative review.
+
 
 ## Data locations
 
