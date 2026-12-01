@@ -28,10 +28,7 @@ The analysis uses `combined_classification_cleaned_df.csv`, which contains origi
 1. Open `complaint_analysis.ipynb`.
 2. Ensure `combined_classification_cleaned_df.csv` is in the same directory as the notebook.
 3. Install the required Python libraries:
-
    pip install pandas numpy matplotlib seaborn scikit-learn
-   pip install scikit-learn
-
 4. Select appropriate Python kernel.
 5. Run all notebook cells sequentially from top to bottom.
 
