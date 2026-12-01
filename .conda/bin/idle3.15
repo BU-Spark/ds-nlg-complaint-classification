@@ -1,0 +1,5 @@
+#!/Users/charlottechozick/ds-nlg-complaint-classification/.conda/bin/python3.15
+
+from idlelib.pyshell import main
+if __name__ == '__main__':
+    main()

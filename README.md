@@ -60,10 +60,6 @@ At the end of the semester during project wrap up open a final Pull Request to m
  
 ## Project Description
 
-In this section, you should include the project description, either from the client or spark.
-
-Please make sure it reflects what you see on the documents (project description) you recieved.
-
 The National Lawyers Guild Massachusetts Chapter works to change the structure of our political and economic system by uniting the legal community with organizers and activists.
 
 Spark! and the National Lawyers Guild Massachusetts Chapter have worked together on several projects examining Boston Police Department complaint and disciplinary records. Prior teams have cleaned and converted complaint data, explored linguistic patterns, and developed models comparing allegations, findings, and repercussions. The Fall 2026 project will build on that work, with an initial focus on validating the converted complaint data and then conducting a deeper qualitative and quantitative analysis of how misconduct is described in procedural complaint records.
@@ -76,7 +72,9 @@ The client is concerned that police violence and other serious conduct may be mi
 In this section, you should include the location of all of your datasets for the project (if applicable)
 
 <a href="dataset-documentation">Dataset Documentation</a>
-* Location 1: [location]
+* combined_classified_cleaned_df: [location]
+  - [description]
+* combined_classified_cleaned_df: [location]
   - [description]
 * Location 2: [location]
   - [description]
