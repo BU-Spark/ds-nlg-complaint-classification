@@ -72,7 +72,7 @@ The client is concerned that police violence and other serious conduct may be mi
 In this section, you should include the location of all of your datasets for the project (if applicable)
 
 <a href="dataset-documentation">Dataset Documentation</a>
-* combined_classified_cleaned_df: [location]
+* combined_classified_cleaned_df: 
   - [description]
 * combined_classified_cleaned_df: [location]
   - [description]
