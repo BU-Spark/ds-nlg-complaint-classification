@@ -1,0 +1,5 @@
+This file includes data analysis on the combined_classified_cleaned data set. It has three main parts. 
+
+Firstly, there are just some graphs and of exploratory data analysis on this set. This includes things like overall allegation comparison by count and looking into discrepancies between how BPD and our LLM classified complaints. Additionally, there is work done on these classification patterns to look into how the matching of complaints across both the BPD classification and the LLM classifications. From here, there is a heatmap on severity to look into where on the severity measure the LLM added extra labels. Finally, this section looks into the differences in classfications of complaints depending on the perspective of the complainant (ie. if it was written by the complainant themselves or a third party source such as being transcribed by the PBD) and looks into unmapped complaints. 
+
+The next section looks into 
