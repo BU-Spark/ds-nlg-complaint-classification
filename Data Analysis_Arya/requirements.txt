@@ -1,4 +1,4 @@
-# Python dependencies for the complaint classification data analysis notebooks.
+# Python packages needed for the complaint classification data analysis.
 # Install all packages using: pip install -r requirements.txt
 
 # Data manipulation and numerical computing
