@@ -98,7 +98,7 @@ Below is a link to the final list of cases that was given to our client.
 
 [LINK]
 
-## 10. Future Opportunities
+## 10. Future Steps
 
 1. **Check the LLM against people.** Hand-code a random sample and compare it to the LLM's scores before relying on the results.
 2. **Bias swap test.** Change identity details (race, gender, names) in about 20 narratives, rerun them, and make sure the codes don't change.
