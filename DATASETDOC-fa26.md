@@ -100,7 +100,7 @@
 | Number of instances | 3114 |
 | Number of fields  | 24 |
 | Labeled classes (for classification tasks) | 1 (`allegation_x`) |
-| Number of labels (for classification tasks) | 70 |
+| Number of labels (for classification tasks) | 71 |
 
 \
 **final dataset including classifcation:**\
@@ -110,7 +110,7 @@
 | Number of instances | 3114 |
 | Number of fields  | 31 |
 | Labeled classes (for classification tasks) | 1 (`allegation_x`)|
-| Number of labels (for classification tasks) | 70 |
+| Number of labels (for classification tasks) | 71 |
 
 \
 *Collection Process*
