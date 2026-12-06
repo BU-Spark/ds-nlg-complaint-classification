@@ -96,7 +96,7 @@ Full details are in `LLM Classification/README.md`.
 
 Below is a link to the final list of cases that was given to our client.
 
-[LINK]
+[Link will be added once the final list is shared with the client]
 
 ## 10. Future Steps
 
