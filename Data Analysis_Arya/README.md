@@ -35,8 +35,6 @@ The `analysis_exports/` directory contains CSV files of complaint-level analysis
 
 Exports include:
 
-- **`Combined_Cleaned_Dataset.csv`:** Complete combined and cleaned complaint dataset used throughout the analysis, including original BPD allegations, complaint narratives, LLM-generated allegations, severity classifications, and supporting quotes.
-
 - **`Additional_Use_of_Force_All_Flagged_Cases.csv`:** All complaints where the LLM identified a use-of-force allegation that was not explicitly assigned by BPD. Includes complaints with incomplete or ambiguous BPD allegation mappings and a column indicating whether mapping review is required.
 
 - **`Additional_Use_of_Force_Comparable_Cases.csv`:** Complaints where the LLM identified an additional use-of-force allegation, restricted to cases with sufficiently complete allegation classifications for direct comparison.
