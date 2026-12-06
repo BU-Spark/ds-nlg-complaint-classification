@@ -29,6 +29,34 @@ The analysis uses `combined_classification_cleaned_df.csv`, which contains origi
 
 - **Targeted Additional Allegation Analysis:** Examination of additional LLM-classified use-of-force, bias/discriminatory treatment, and conduct unbecoming allegations across severity levels.
 
+### Analysis Exports
+
+The `analysis_exports/` directory contains CSV files of complaint-level analysis results. These files allow for easier interpretation of findings without running the notebook or reproducing the analysis.
+
+Exports include:
+
+- **`Combined_Cleaned_Dataset.csv`:** Complete combined and cleaned complaint dataset used throughout the analysis, including original BPD allegations, complaint narratives, LLM-generated allegations, severity classifications, and supporting quotes.
+
+- **`Additional_Use_of_Force_All_Flagged_Cases.csv`:** All complaints where the LLM identified a use-of-force allegation that was not explicitly assigned by BPD. Includes complaints with incomplete or ambiguous BPD allegation mappings and a column indicating whether mapping review is required.
+
+- **`Additional_Use_of_Force_Comparable_Cases.csv`:** Complaints where the LLM identified an additional use-of-force allegation, restricted to cases with sufficiently complete allegation classifications for direct comparison.
+
+- **`All_Additional_LLM_Allegations.csv`:** Comparable complaints containing at least one additional allegation identified by the LLM but not explicitly assigned by BPD.
+
+- **`Sublevel_Mismatch_Cases.csv`:** Complaints with potential discrepancies between LLM-assigned severity rubric sublevels and mapped BPD allegations, including mismatches across severity levels and within the same severity level.
+
+- **`Sublevel_Cases_Requiring_Manual_Review.csv`:** Complaints that cannot be definitively compared at the severity sublevel due to incomplete, unclear, or ambiguous classifications and mappings.
+
+- **`Severity_Mismatch_Cases.csv`:** Complaints where the highest severity level reflected in the mapped BPD allegations is higher or lower than the LLM-assigned severity level. Includes the severity difference and mismatch type.
+
+- **`Severity_Cases_Requiring_Manual_Review.csv`:** Complaints excluded from definitive severity level comparisons due to missing severity classifications or BPD allegations without a definitive severity mapping.
+
+- **`Use_of_Force_Similarity.csv`:** Complaints ranked in descending order by cosine similarity between their narratives and the average textual representation of complaints explicitly classified by BPD as use of force.
+
+- **`Biased_Policing_Similarity.csv`:** Complaints ranked in descending order by cosine similarity between their narratives and the average textual representation of complaints explicitly classified by BPD as biased policing.
+
+Both linguistic similarity exports exclude complaints already explicitly classified by BPD as use of force or biased policing. Higher similarity scores indicate greater linguistic overlap and may help identify complaints that warrant further investigation.
+
 ### How to Run
 
 1. Open `complaint_analysis.ipynb`.
@@ -36,17 +64,21 @@ The analysis uses `combined_classification_cleaned_df.csv`, which contains origi
 3. Install the required Python libraries:
 
   ```bash
-   pip install pandas numpy matplotlib seaborn scikit-learn
+   pip install -r requirements.txt
    ```
 
 4. Select appropriate Python kernel.
 5. Run all notebook cells sequentially from top to bottom.
+6. The exported datasets and analysis results will be saved in the analysis_exports/ directory, which is automatically created when running the notebook.
 
 ### Related Files
 
+- `complaint_analysis.ipynb`: Main complaint classification analysis notebook.
 - `combined_classification_cleaned_df.csv`: Input dataset.
 - `classified_merged.ipynb`: Dataset merging and preprocessing.
 - `../Preliminary Language Analysis/analysis.ipynb`: Source of misconduct-related keyword definitions.
+- `requirements.txt`: Required Python packages for reproducing the analysis.
+- `analysis_exports/`: Exported complaint-level datasets and analysis summary tables for stakeholder review.
 
 ### Interpretation and Limitations
 

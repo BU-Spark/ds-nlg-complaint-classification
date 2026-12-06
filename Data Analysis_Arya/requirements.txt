@@ -11,3 +11,6 @@ seaborn
 
 # Machine learning and text analysis
 scikit-learn
+
+# File and directory management
+os
