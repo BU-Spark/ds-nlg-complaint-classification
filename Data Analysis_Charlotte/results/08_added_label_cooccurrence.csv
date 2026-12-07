@@ -1,0 +1,30 @@
+added_label_a,added_label_b,complaints_with_both,complaints_with_a,complaints_with_b,lift
+Abuse of Process,Harassment,50,349,301,1.44
+Abuse of Process,Bias / Discriminatory Treatment,43,349,228,1.63
+Police Service,Respectful Treatment,41,348,232,1.54
+Search / Handcuff Procedures,Use of Force,36,168,204,3.18
+Abuse of Process,Respectful Treatment,30,349,232,1.12
+Conduct Unbecoming,Harassment,30,227,301,1.33
+Conflicts / Off-Duty Situations,Harassment,29,165,301,1.77
+Respectful Treatment,Use of Force,29,232,204,1.85
+Harassment,Respectful Treatment,26,301,232,1.13
+Bias / Discriminatory Treatment,Harassment,25,228,301,1.1
+Leave / Attendance,Paid Details,24,166,55,7.95
+Police Service,Reporting / Documentation,24,348,71,2.94
+Bias / Discriminatory Treatment,Respectful Treatment,23,228,232,1.32
+General Conduct / Rule Violations,Leave / Attendance,23,49,166,8.55
+Conduct Unbecoming,Respectful Treatment,23,227,232,1.32
+Abuse of Process,Search / Handcuff Procedures,23,349,168,1.19
+Inaccurate Reporting,Untruthfulness / False Reporting,22,74,149,6.04
+Abuse of Process,Use of Force,21,349,204,0.89
+Abuse of Process,Untruthfulness / False Reporting,21,349,149,1.22
+Abuse of Process,Self Identification,21,349,89,2.05
+Bias / Discriminatory Treatment,Police Service,18,228,348,0.69
+Conduct Unbecoming,Conflicts / Off-Duty Situations,18,227,165,1.45
+Bias / Discriminatory Treatment,Search / Handcuff Procedures,17,228,168,1.34
+Abuse of Discretion,Abuse of Process,16,107,349,1.3
+Directives and Orders,Leave / Attendance,16,96,166,3.04
+Bias / Discriminatory Treatment,Conduct Unbecoming,15,228,227,0.88
+Conflicts / Off-Duty Situations,Conformance to Laws,15,165,65,4.23
+Abuse of Process,Neglect of Duty / Unreasonable Judgment,15,349,158,0.82
+Self Identification,Use of Force,15,89,204,2.5

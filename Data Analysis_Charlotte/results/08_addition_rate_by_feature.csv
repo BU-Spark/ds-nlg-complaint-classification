@@ -1,0 +1,72 @@
+feature,group,complaints,with_additions,pct_with_additions
+complaint source,Citizen complaint,2193,1831,83.5
+complaint source,Internal investigation,832,763,91.7
+severity (detailed),1.1,78,72,92.3
+severity (detailed),1.2,253,228,90.1
+severity (detailed),1.3,166,165,99.4
+severity (detailed),1.4,94,85,90.4
+severity (detailed),1.5,205,198,96.6
+severity (detailed),2.1,559,364,65.1
+severity (detailed),2.2,343,331,96.5
+severity (detailed),2.3,352,334,94.9
+severity (detailed),2.4,294,288,98.0
+severity (detailed),3.1,272,236,86.8
+severity (detailed),3.2,320,223,69.7
+severity (detailed),3.3,35,26,74.3
+severity (detailed),UNCLEAR,54,44,81.5
+severity (level),1,796,748,94.0
+severity (level),2,1548,1317,85.1
+severity (level),3,627,485,77.4
+severity (level),UNCLEAR,54,44,81.5
+finding,Any sustained,1151,1057,91.8
+finding,Exonerated,274,231,84.3
+finding,MISSING,41,36,87.8
+finding,"Multiple, none sustained",246,204,82.9
+finding,Not Sustained,827,642,77.6
+finding,Pending,131,112,85.5
+finding,Unfounded,355,312,87.9
+bias flag,False,2939,2511,85.4
+bias flag,True,86,83,96.5
+LLM confidence (1-5),1,14,13,92.9
+LLM confidence (1-5),2,352,324,92.0
+LLM confidence (1-5),3,926,835,90.2
+LLM confidence (1-5),4,1221,1030,84.4
+LLM confidence (1-5),5,458,348,76.0
+LLM confidence (1-5),MISSING,54,44,81.5
+language codes,G,219,201,91.8
+language codes,MISSING,1889,1607,85.1
+language codes,P,456,415,91.0
+language codes,P|G,51,50,98.0
+language codes,P|V,65,55,84.6
+language codes,P|V|G,8,7,87.5
+language codes,V,310,236,76.1
+language codes,V|G,27,23,85.2
+year received,2011,284,220,77.5
+year received,2012,346,273,78.9
+year received,2013,361,301,83.4
+year received,2014,290,251,86.6
+year received,2015,293,252,86.0
+year received,2016,225,201,89.3
+year received,2017,253,220,87.0
+year received,2018,236,206,87.3
+year received,2019,1,1,100.0
+year received,2020,205,185,90.2
+year received,2021,53,51,96.2
+year received,2022,72,67,93.1
+year received,2023,54,51,94.4
+year received,2024,67,64,95.5
+year received,2025,60,59,98.3
+year received,2026,10,9,90.0
+year received,MISSING,215,183,85.1
+narrative length,Q1 shortest,769,609,79.2
+narrative length,Q2,755,645,85.4
+narrative length,Q3,745,652,87.5
+narrative length,Q4 longest,756,688,91.0
+unmapped BPD label,False,2984,2556,85.7
+unmapped BPD label,True,41,38,92.7
+number of BPD labels,1,2067,1788,86.5
+number of BPD labels,2,685,574,83.8
+number of BPD labels,3+,273,232,85.0
+number of LLM labels,1,602,258,42.9
+number of LLM labels,2,1670,1595,95.5
+number of LLM labels,3,753,741,98.4
