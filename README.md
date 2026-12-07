@@ -1,78 +1,108 @@
+# National Lawyers Guild: Complaint Classification
 
-<h1 align="center">
-  <br>
-  <a href="https://www.bu.edu/spark/" target="_blank"><img src="https://www.bu.edu/spark/files/2023/08/logo.png" alt="BUSpark" width="200"></a>
-  <br>
-  Project README Template <change to project name>
-  <br>
-</h1>
+## 1. Intro
 
-<h4 align="center">A template for the project readme file. </h4> <change to repo short description>
+NLG is concerned that police violence may be minimized in Boston Police Department (BPD) complaint records through repetitive procedural language and broad allegation categories like "Conduct Unbecoming." This project looks for possible misclassification and minimization by comparing BPD's allegations with an independent LLM classification of each complaint.
 
-<p align="center">
-  <a href="#key-features">Key Features</a> •
-  <a href="#how-to-use">How To Use</a> •
-  <a href="#project-description">Project Description</a> •
-  <a href="#data-locations">Data Locations</a>
-</p>
+We did this in three main steps.
 
-## Key Features
-In this section you will be including a list of key features of your code/project.
+1. Built one dataset of BPD Internal Affairs (IAD) complaints from 2011 to 2026, one row per case.
+2. Built a severity framework based on what the complaint describes, not on the discipline the officer got.
+3. Had an LLM code every complaint's allegations and severity without seeing BPD's labels, then compared its coding to BPD's.
 
-You should also include a short description of what each part of your code does. (Detailed description in the readme of each directory, if applicable)
-* /path/to/directory - function and description
-  - Key notes
-* /path/to/script - function and description
-  - Key notes
-* Lorem Ipsum - Dolor Sit Amet
-  - Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-* Duis Aute Irure Dolor
-  - Excepteur sint occaecat
-* Excepteur Sint Occaecat
-  - Curabitur efficitur, nunc non ultricies gravida, felis purus posuere eros, sed faucibus sapien est nec quam. Nulla at nisl nisl.
- 
-## How To Use
+Any case flagged by this work is a candidate for legal or investigative review, not a confirmed classification error.
 
-To clone and run this application, you'll need <a href="https://git-scm.com" target="_blank">Git</a>
-From your command line:
+## 2. Requirements
 
-```bash
-# Clone this repository
-$ git clone [repo link]
+1. Python 3.9 or newer
+2. Jupyter, through VS Code or JupyterLab
+3. Python packages, installed with
 
-# Further Instructions
-...
+```
+pip install pandas numpy requests openpyxl matplotlib seaborn scipy scikit-learn
 ```
 
-Create a new branch from dev, add changes on the new branch you just created.
+4. An OpenRouter API key, only if you're rerunning the LLM classification. Never put the key in a notebook or commit it to GitHub.
 
-You will want to look into <a href="https://git-scm.com/docs/git-branch" target="_blank">git branch</a> and <a href="https://git-scm.com/docs/git-checkout" target="_blank">git checkout</a>
+The notebooks also use `os`, `re`, `json`, `time`, `getpass`, `difflib`, `hashlib`, and `collections`, but those come with Python, so you don't need to install them.
 
-```bash
-# Create and Checkout a new branch if it doesn't exist
-$ git checkout -b your-branch main
-...
-```
+## 3. How to Run
 
-Open a Pull Request to dev. Add your PM and TPM as reviewers. 
+1. Open the repo in VS Code.
+2. Make sure all the input files are in `Joining Datasets/Data/Input Data/`.
+3. In `Joining Datasets/`, run the notebooks in this order.
+    1. `cleaning_2019_data.ipynb`
+    2. `exploding_2020_2026_data.ipynb`
+    3. `joining.ipynb`
+4. Run `Preliminary Language Analysis/analysis.ipynb`.
+5. Run `LLM Classification/llm_classification.ipynb`. You only need this to redo the LLM run, since the results are already saved in `llm_results/`.
+6. Run the notebooks in the `Data Analysis/` folder.
 
-At the end of the semester during project wrap up open a final Pull Request to main from dev branch.
- 
-## Project Description
+## 4. Cleaning + Merging Data
 
-In this section, you should include the project description, either from the client or spark.
+All of this happens in `Joining Datasets/`. The folder's README goes into more detail.
 
-Please make sure it reflects what you see on the documents (project description) you recieved.
+### Sources
 
-* Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Donec vel nunc at libero ultrices tincidunt. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Mauris ut ligula nec risus posuere ultricies at et ligula. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.
-* Veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+| File | Years | Used for |
+| --- | --- | --- |
+| `iad_extracted_with_youth_labels_scrubbed.csv` | 2011 to 2020 (no 2019) | Main source for 2011 to 2019 |
+| `COMPLAINTS CONVERTED - 2016,17,19,20_corrected_file_final-Spark-spring2024 (1).xlsx` | 2016 to 2020 | Only the 2019 rows, from a previous Spark! team's conversion |
+| `Mikaela McSharry MuckRock B2026-519.xlsx` | 2020 to 2026 | Main source for 2020 to 2026 |
 
-## Data locations
+### Steps
 
-In this section, you should include the location of all of your datasets for the project (if applicable)
+1. **2019 records.** We kept only the 2019 rows from the converted file, cleaned the narrative text so it exports cleanly to CSV, and renamed the columns to match the other files.
+2. **2020 to 2026 records.** One record can list several allegations, so we exploded the rows so each row is one allegation and narrative pair. We cleaned the narratives and matched the column names the same way.
+3. **The 2020 overlap.** Both the 2011 to 2020 file and the 2020 to 2026 file have 2020 complaints, but neither has all of them. We removed every 2020 row from the older file and added back only the 2020 cases missing from the newer one, so each complaint appears once.
+4. **Cleaning.** We removed duplicate rows and any row missing an allegation, a narrative, or a case number (`ia_no`).
+5. **Standardizing allegations.** Many labels meant the same thing but were spelled differently or had extra parts like "(2 counts)." We mapped them into 71 standard labels. For example, "neg.duty/unreasonable judge" and "neg.duty/unreasonable judge bias" both became "Neglect of Duty / Unreasonable Judgment." The original labels are kept in a reference column, so check it to see which labels were merged.
+6. **One row per case.** We collapsed the data so each `ia_no` appears once, with multiple allegations joined by " | ".
+7. **LLM input.** We removed the outcome, finding, disposition, officer, and category columns. The LLM only gets the case number and the narrative, so its coding is blind to how BPD labeled the case.
 
-<a href="dataset-documentation">Dataset Documentation</a>
-* Location 1: [location]
-  - [description]
-* Location 2: [location]
-  - [description]
+The final LLM input has 3,113 cases.
+
+## 5. EDA
+
+Early exploration is in `Preliminary Language Analysis/analysis.ipynb`. It looks at the share of citizen complaints versus internal investigations and the words and phrases that show up most in the narratives. The keyword lists from this notebook are reused in the final analysis.
+
+The first part of `Data Analysis/` is also EDA on the classified data, like allegation counts from BPD versus the LLM.
+
+## 6. Severity Framework
+
+The framework scores how serious the alleged conduct is, based only on what the complaint describes. It doesn't use findings or discipline, since few officers are ever seriously disciplined. If more than one level fits, the highest one wins.
+
+You can find the framework in `Severity Framework/`.
+
+## 7. LLM Classification Methodology
+
+Full details are in `LLM Classification/README.md`.
+
+1. **Prompt.** One blind prompt codes each case in a single pass. The model acts as a neutral coder and returns 1 to 3 allegations from 57 grouped allegations, one severity code, a confidence score from 1 to 5, language tags (P for procedural, V for vague or minimized, G for garbled), and a quote of up to 12 words copied exactly from the narrative.
+2. **Main rules.** Score the conduct as alleged, whether or not it was proven. Severity comes from the conduct, not the allegation. Who wrote the narrative and the identity of anyone in it can't change the coding.
+3. **Model choice.** We tested six models on a 15-case sample, each once with 1 case per call and once with 15 per call. Claude Sonnet 5.5 at 15 cases per call made no rubric mistakes and gave the same answers both ways, at about a third of the price of the other top model.
+4. **Full run.** 3,113 cases, 27 of them too short to send (marked UNCLEAR), with temperature 0, reasoning off, and prompt version `402f60b2`. The run cost $5.88.
+5. **Checks.** Every answer is checked for valid codes and for a quote that actually appears in the narrative. Only 25 cases got flagged, all for small quote differences.
+6. **Output.** `LLM Classification/llm_results/results_llm_final_df.csv` has one row per case. The column definitions are in that folder's README.
+
+| Level | Cases | Share |
+| --- | --- | --- |
+| 1 Administrative | 806 | 26% |
+| 2 Non-physical misconduct | 1,552 | 50% |
+| 3 Physical contact or force | 629 | 20% |
+| UNCLEAR | 126 | 4% |
+
+## 8. List of Cases for Review
+
+Below is a link to the final list of cases that was given to our client.
+
+[Link will be added once the final list is shared with the client]
+
+## 9. Future Steps
+
+1. **Check the LLM against people.** Hand-code a random sample and compare it to the LLM's scores before relying on the results.
+2. **Bias swap test.** Change identity details (race, gender, names) in about 20 narratives, rerun them, and make sure the codes don't change.
+3. **Confirm the review list with NLG.** Have the client review a batch of flagged and unflagged cases to see how often the flags are right and how many get missed.
+4. **Recover full text.** Some narratives are cut off or garbled. The original PDFs, including the unconverted 2011 to 2018 file, may have the full wording.
+5. **Officer histories.** The project description asks whether officers with severe allegations transferred or retired afterward. That still needs a roster or work history dataset joined to this one.
+6. **Update the data.** Newer records requests can be run through the same pipeline. Use the same prompt version so results stay comparable, or rerun everything if the prompt changes.
