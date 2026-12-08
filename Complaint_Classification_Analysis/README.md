@@ -1,4 +1,4 @@
-## Complaint Classification Analysis (Severity Allegation and Language Analysis)
+## Complaint Classification Analysis - Severity Allegation and Language Analysis
 
 This notebook compares the LLM-generated complaint classifications with original Boston Police Department (BPD) classifications to identify potential classification discrepancies, examine severity patterns, and explore linguistic similarities across complaint categories.
 
