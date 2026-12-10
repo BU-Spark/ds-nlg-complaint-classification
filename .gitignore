@@ -169,4 +169,11 @@ $RECYCLE.BIN/
 .nfs*
 
 
+.conda/
 
+# Minimization_Analysis notebook outputs (regenerated on each run)
+Minimization_Analysis/results/
+Minimization_Analysis/broad_bpd_use_of_force.csv
+Minimization_Analysis/severity_comparison_groups.csv
+Minimization_Analysis/severity_coverage.csv
+Minimization_Analysis/violence_sample.csv
