@@ -6,8 +6,4 @@ matplotlib
 scipy
 scikit-learn
 statsmodels
-
-If helpful, I also used 
-
-counter from collections 
-combinations from itertools 
+ipython
