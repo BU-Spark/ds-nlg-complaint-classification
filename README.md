@@ -19,7 +19,7 @@ Any case flagged by this work is a candidate for legal or investigative review, 
 3. Python packages, installed with
 
 ```
-pip install pandas numpy requests openpyxl matplotlib seaborn scipy scikit-learn
+pip install pandas numpy requests openpyxl matplotlib seaborn scipy scikit-learn statsmodels
 ```
 
 4. An OpenRouter API key, only if you're rerunning the LLM classification. Never put the key in a notebook or commit it to GitHub.
@@ -36,7 +36,8 @@ The notebooks also use `os`, `re`, `json`, `time`, `getpass`, `difflib`, `hashli
     3. `joining.ipynb`
 4. Run `Preliminary Language Analysis/analysis.ipynb`.
 5. Run `LLM Classification/llm_classification.ipynb`. You only need this to redo the LLM run, since the results are already saved in `llm_results/`.
-6. Run the notebooks in the `Data Analysis/` folder.
+6. Run `LLM Classification/classified_merged.ipynb` to join the LLM results back onto the complaints. This creates `LLM Classification/combined_classification_cleaned_df.csv`.
+7. Run the analysis notebooks in `Complaint_Classification_Analysis/` and `Minimization_Analysis/`.
 
 ## 4. Cleaning + Merging Data
 
@@ -66,7 +67,7 @@ The final LLM input has 3,113 cases.
 
 Early exploration is in `Preliminary Language Analysis/analysis.ipynb`. It looks at the share of citizen complaints versus internal investigations and the words and phrases that show up most in the narratives. The keyword lists from this notebook are reused in the final analysis.
 
-The first part of `Data Analysis/` is also EDA on the classified data, like allegation counts from BPD versus the LLM.
+The first part of `Minimization_Analysis/` is also EDA on the classified data, like allegation counts from BPD versus the LLM.
 
 ## 6. Severity Framework
 
@@ -83,7 +84,7 @@ Full details are in `LLM Classification/README.md`.
 3. **Model choice.** We tested six models on a 15-case sample, each once with 1 case per call and once with 15 per call. Claude Sonnet 5.5 at 15 cases per call made no rubric mistakes and gave the same answers both ways, at about a third of the price of the other top model.
 4. **Full run.** 3,113 cases, 27 of them too short to send (marked UNCLEAR), with temperature 0, reasoning off, and prompt version `402f60b2`. The run cost $5.88.
 5. **Checks.** Every answer is checked for valid codes and for a quote that actually appears in the narrative. Only 25 cases got flagged, all for small quote differences.
-6. **Output.** `LLM Classification/llm_results/results_llm_final_df.csv` has one row per case. The column definitions are in that folder's README.
+6. **Output.** `LLM Classification/llm_results/results_llm_final_df.csv` has one row per case. The column definitions are in `LLM Classification/README.md`.
 
 | Level | Cases | Share |
 | --- | --- | --- |
