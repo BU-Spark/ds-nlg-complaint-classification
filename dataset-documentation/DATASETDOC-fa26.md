@@ -18,7 +18,7 @@
 ***Dataset Information***
 
 * What data sets did you use in your project? Please provide a link to the data sets, this could be a link to a folder in your GitHub Repo, Spark\! owned Google Drive Folder for this project, or a path on the SCC, etc.  
-  * [combined_classfication_cleaned_df.csv](https://github.com/BU-Spark/ds-nlg-complaint-classification/blob/dev/LLM%20Classification/combined_classification_cleaned_df.csv)   
+  * `LLM Classification/combined_classification_cleaned_df.csv` 
 * Please provide a link to any data dictionaries for the datasets in this project. If one does not exist, please create a data dictionary for the datasets used in this project. **(Example of data dictionary)**   
 * What keywords or tags would you attach to the data set?  
   * Complaints
@@ -129,9 +129,10 @@
 * Were any transformations applied to the data (e.g., cleaning mismatched values, cleaning missing values, converting data types, data aggregation, dimensionality reduction, joining input sources, redaction or anonymization, etc.)? If so, please provide a description.   
   * We relabled the column names to standardize them throughout all three input datasets and standardized the allegations to make analysis more consistent
 * Was the “raw” data saved in addition to the preprocessed/cleaned/labeled data (e.g., to support unanticipated future uses)? If so, please provide a link or other access point to the “raw” data, this could be a link to a folder in your GitHub Repo, Spark\! owned Google Drive Folder for this project, or a path on the SCC, etc.  
-  * Yes the raw data is still the same. In this folder, [Input data](https://github.com/BU-Spark/ds-nlg-complaint-classification/tree/dev/Joining%20Datasets/Data/Input%20Data). We used these to create the cleaned and standardized versions of the datasets. There are intermediate datasets that are listed above as intermediate datasets.    
+  * Yes the raw data is still the same. In this folder, `Joining Datasets/Data/Input Data`. We used these to create the cleaned and standardized versions of the datasets. There are intermediate datasets that are listed above as intermediate datasets.    
 * Is the code that was used to preprocess/clean the data available? If so, please provide a link to it (e.g., EDA notebook/EDA script in the GitHub repository).   
-  * The following folder includes all of the code used to convert, join and clean the datasets[Joining Datasets](https://github.com/BU-Spark/ds-nlg-complaint-classification/tree/dev/Joining%20Datasets) 
+  * The following folder includes all of the code used to convert, join and clean the datasets `Joining Datasets`.
+
 
 *Uses* 
 
