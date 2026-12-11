@@ -97,7 +97,7 @@ Full details are in `LLM Classification/README.md`.
 
 Below is a link to the final list of cases that was given to our client.
 
-[Link will be added once the final list is shared with the client]
+[Potentially minimized complaints (CSV)](Minimization_Analysis/potentially_minimized_complaints.csv)
 
 ## 9. Future Steps
 
