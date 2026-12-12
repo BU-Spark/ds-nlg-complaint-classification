@@ -19,7 +19,7 @@
 
 * What data sets did you use in your project? Please provide a link to the data sets, this could be a link to a folder in your GitHub Repo, Spark\! owned Google Drive Folder for this project, or a path on the SCC, etc.  
   * `LLM Classification/combined_classification_cleaned_df.csv` 
-* Please provide a link to any data dictionaries for the datasets in this project. If one does not exist, please create a data dictionary for the datasets used in this project. `DATASETDICTIONARY-fa.26.md`  
+* Please provide a link to any data dictionaries for the datasets in this project. If one does not exist, please create a data dictionary for the datasets used in this project. [DATASETDICTIONARY-fa26.md](DATASETDICTIONARY-fa26.md)  
 * What keywords or tags would you attach to the data set?  
   * Complaints
   * Policing
