@@ -1,6 +1,6 @@
 # BPD Complaint Classification Dataset: Documentation by File
 
-`combined_classified_cleaned_df.csv`
+`combined_classification_cleaned_df.csv`
 | Column | Description |
 |---|---|
 | `ia_no` | Internal Affairs case number, format IADyyyy-nnnn. Unique within each file. Main join key. |
