@@ -1,6 +1,5 @@
 
 
-
 # Jetbrains Products
 # Covers JetBrains IDEs: IntelliJ, RubyMine, PhpStorm, AppCode, PyCharm, CLion, Android Studio, WebStorm and Rider
 # Reference: https://intellij-support.jetbrains.com/hc/en-us/articles/206544839
@@ -168,3 +167,13 @@ $RECYCLE.BIN/
 
 # .nfs files are created when an open file is removed but is still being accessed
 .nfs*
+
+
+.conda/
+
+# Minimization_Analysis notebook outputs (regenerated on each run)
+Minimization_Analysis/results/
+Minimization_Analysis/broad_bpd_use_of_force.csv
+Minimization_Analysis/severity_comparison_groups.csv
+Minimization_Analysis/severity_coverage.csv
+Minimization_Analysis/violence_sample.csv
